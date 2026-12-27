@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101318">
+  <meta name="description" content="Личный дневник тренировок WorkoutDiary">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>WorkoutDiary</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div><div class="eyebrow">ТВОЙ ТРЕНИРОВОЧНЫЙ ДНЕВНИК</div><h1>Workout<span>Diary</span></h1></div>
+      <button class="icon-btn" id="backupBtn" aria-label="Резервная копия" title="Резервная копия">⇧</button>
+    </header>
+
+    <main>
+      <section class="view active" id="homeView">
+        <div class="welcome"><div><p class="muted">С возвращением!</p><h2>Работаем на результат.</h2></div><div class="pulse">●</div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>Тренировок</span><strong id="workoutCount">0</strong><small>всего записано</small></article>
+          <article class="stat-card"><span>Последняя тренировка</span><strong id="lastWorkout">—</strong><small>дата</small></article>
+        </div>
+        <article class="panel focus-panel"><div class="panel-heading"><div><span class="eyebrow">СЕГОДНЯ</span><h3>Твоя цель</h3></div><span class="tag">СТАРТ</span></div><p>Регулярность важнее идеального плана. Записывай каждую тренировку и отслеживай прогресс.</p><button class="primary-btn" data-go="workout">＋ Записать тренировку</button></article>
+        <article class="panel"><div class="panel-heading"><h3>Последние записи</h3><button class="text-btn" data-go="history">Вся история →</button></div><div id="recentList" class="empty">Пока записей нет. Первая тренировка начнёт твою историю.</div></article>
+      </section>
+
+      <section class="view" id="workoutView">
+        <div class="section-title"><span class="eyebrow">ТРЕНИРОВОЧНЫЙ ПРОЦЕСС</span><h2>Новая тренировка</h2><p class="muted">Заполни упражнения и сохрани результат.</p></div>
+        <form id="workoutForm" class="panel form-panel">
+          <label>Название тренировки<input id="workoutName" value="Тренировка" maxlength="50" required></label>
+          <label>Дата<input id="workoutDate" type="date" required></label>
+          <div class="panel-heading exercise-heading"><h3>Упражнения</h3><button type="button" class="text-btn" id="addExercise">＋ Добавить</button></div>
+          <div id="exerciseList"></div>
+          <label>Заметки<textarea id="workoutNotes" rows="3" placeholder="Самочувствие, комментарии..."></textarea></label>
+          <button class="primary-btn full" type="submit">Сохранить тренировку</button>
+        </form>
+      </section>
+
+      <section class="view" id="metricsView">
+        <div class="section-title"><span class="eyebrow">КОНТРОЛЬ ФОРМЫ</span><h2>Мои показатели</h2><p class="muted">Фиксируй измерения и наблюдай изменения.</p></div>
+        <form id="metricsForm" class="panel form-panel">
+          <label>Дата измерения<input id="metricDate" type="date" required></label>
+          <div class="two-col"><label>Вес, кг<input id="metricWeight" type="number" min="0" max="400" step="0.1" placeholder="Например, 84.5"></label><label>Талия, см<input id="metricWaist" type="number" min="0" max="250" step="0.5" placeholder="Например, 101"></label></div>
+          <button class="primary-btn full" type="submit">Сохранить показатели</button>
+        </form>
+        <article class="panel"><h3>Последние показатели</h3><div id="metricsList" class="empty">Измерений пока нет.</div></article>
+      </section>
+
+      <section class="view" id="historyView">
+        <div class="section-title"><span class="eyebrow">ТВОЙ ПУТЬ</span><h2>История</h2><p class="muted">Все сохранённые тренировки.</p></div>
+        <div id="historyList" class="history-list empty">Тренировок пока нет.</div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <button class="nav-item active" data-view="home"><span>⌂</span><small>Главная</small></button>
+      <button class="nav-item" data-view="workout"><span>＋</span><small>Тренировка</small></button>
+      <button class="nav-item" data-view="metrics"><span>◫</span><small>Показатели</small></button>
+      <button class="nav-item" data-view="history"><span>▤</span><small>История</small></button>
+    </nav>
+  </div>
+  <input type="file" id="restoreInput" accept="application/json" hidden>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
