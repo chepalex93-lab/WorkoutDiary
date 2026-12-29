@@ -1,6 +1,7 @@
 {
   "name": "WorkoutDiary",
   "short_name": "WorkoutDiary",
+  "id": "./index.html",
   "description": "Личный дневник тренировок",
   "start_url": "./index.html",
   "scope": "./",
